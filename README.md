@@ -5,6 +5,19 @@
 - Docs - https://docs.synadia.com/insights
 - Feedback - insights-report@synadia.com
 
+## systemd units
+
+[`systemd/`](systemd/) holds sandboxed units for running Insights on Linux: `insights.service`, `insights-collector.service`
+and the `insights` system user they run as. See [Linux with systemd](https://docs.synadia.com/insights/getting-started/installation#linux-with-systemd)
+for how to install them.
+
+## Grafana dashboards
+
+[`operations/grafana/`](operations/grafana/) holds two dashboards, `insights-health.json` for Insights' own health and
+`insights-dashboard.json` for check findings, with provisioning files for both. [`operations/prometheus/`](operations/prometheus/)
+holds an example scrape config. See [Prometheus & Grafana](https://docs.synadia.com/insights/guides/grafana) for how to
+set them up.
+
 ## Agent Skills
 
 This repo doubles as a [Claude Code plugin marketplace](https://code.claude.com/docs/en/plugin-marketplaces)
