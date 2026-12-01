@@ -100,12 +100,11 @@ Omit `--schema`/`--table` to list across everything in scope. (Discovery is scop
   independently, so cross-check another table for the same server and epoch (`hx.raft_groups`
   against `hx.server_stats`, say): rows from one and not the other means a lost reply, not an
   outage. Corroborate with counters — `in_msgs` advancing across the gap proves the server was up.
-- **The entity views are not exactly one row per stats row.** `hx.servers`, `hx.streams` and
-  `hx.consumers` attach the config valid at each stats epoch; two `_opts` rows tied on the same
+- **The entity views are not exactly one row per stats row.** `hx.servers`, `hx.streams`,
+  `hx.consumers` and `hx.accounts` attach the config valid at each stats epoch; two `_opts` rows tied on the same
   epoch are both kept and duplicate that stats row, and a stats row older than the entity's first
   config is dropped entirely. Both are rare and both are silent, so verify a total against the base
-  `_stats` table before reporting it. `hx.accounts` is different again: it attaches the *latest*
-  config overall, so historical rows carry present-day limits and claims.
+  `_stats` table before reporting it.
 
 ## One entity, several rows per epoch
 
